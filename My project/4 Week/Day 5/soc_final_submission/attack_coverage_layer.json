@@ -1,0 +1,72 @@
+{
+  "name": "Cynaris SOC Training Alert Coverage",
+  "versions": {
+    "attack": "18",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Mappings from prior SOC training triage alerts. Synthetic and controlled-lab evidence is explicitly not live compromise.",
+  "filters": {
+    "platforms": [
+      "Windows"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 1,
+      "color": "#d73027",
+      "comment": "MAL-001 and MAL-005: PowerShell execution in synthetic training alerts. Behavior mapping only; not observed on ASUS."
+    },
+    {
+      "techniqueID": "T1059.007",
+      "tactic": "execution",
+      "score": 1,
+      "color": "#d73027",
+      "comment": "MAL-002: wscript executing invoice.js in synthetic training alert. Behavior mapping only."
+    },
+    {
+      "techniqueID": "T1218.011",
+      "tactic": "defense-evasion",
+      "score": 1,
+      "color": "#d73027",
+      "comment": "MAL-003: rundll32 invoked with helper.dll in synthetic training alert. Technique mapping is based on proxy execution behavior; no real malware execution."
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#d73027"
+    ],
+    "minValue": 0,
+    "maxValue": 1
+  },
+  "legendItems": [
+    {
+      "label": "Mapped in training alert (not live detection proof)",
+      "color": "#d73027"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Scope",
+      "value": "MAL-001 to MAL-005, brute-force triage, insider lab test, firewall sample"
+    },
+    {
+      "name": "Limitations",
+      "value": "No defensible ATT&CK technique assigned to benign Notepad event, two localhost 4625 failures, controlled file audit test, or firewall sample."
+    }
+  ]
+}
